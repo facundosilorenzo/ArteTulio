@@ -8,7 +8,9 @@ Sitio estático (HTML + CSS + JS, sin compilación). Se puede publicar tal cual 
 
 - `index.html`: la página (portada, obra, sobre mí, contacto).
 - `styles.css`: estilos y tokens de diseño.
-- `main.js`: visor de pinturas (teclado, flechas y deslizar en móvil), aparición de obras y menú activo.
+- `main.js`: recorrido de un cuadro por gesto (ruedita, trackpad, táctil y teclado) y visor de pinturas.
+- `carga.js`: pantalla de carga, la firma se escribe sola. Aparece una vez por visita y se puede saltar.
+- `assets/firma-datos.js` y `assets/img/firma.svg`: la firma (letras basadas en la tipografía Mr De Haviland, SIL OFL).
 - `assets/obras/`: fotos de las pinturas.
 - `assets/img/`: foto de Tulio y favicon.
 - `assets/fonts/`: tipografías autoalojadas (Outfit e Instrument Serif).
@@ -17,7 +19,7 @@ Sitio estático (HTML + CSS + JS, sin compilación). Se puede publicar tal cual 
 ## Añadir una pintura
 
 1. Guarda la foto en `assets/obras/nombre-de-la-obra.jpg` (cuanto más grande y nítida, mejor; ideal 2000 px de lado largo).
-2. En `index.html`, copia uno de los bloques `<li class="obra">` dentro de `<ul class="galeria">` y cambia la imagen, el título, la técnica y las medidas. Actualiza `width`/`height` con el tamaño real de la foto y el texto alternativo.
+2. En `index.html`, copia uno de los bloques `<li class="obra">` dentro de `<ul class="galeria">` y cambia la imagen, el título, la técnica y las medidas. Actualiza `width`/`height` con el tamaño real de la foto y el texto alternativo. El orden de los bloques es el orden del recorrido, y el primero es el cuadro de la portada.
 
 ## Recursos de diseño instalados
 
