@@ -10,7 +10,7 @@ Sitio estático (HTML + CSS + JS, sin compilación). Se puede publicar tal cual 
 - `styles.css`: estilos y tokens de diseño.
 - `main.js`: recorrido de un cuadro por gesto (ruedita, trackpad, táctil y teclado) y visor de pinturas.
 - `carga.js`: pantalla de carga, la firma se escribe sola. Aparece una vez por visita y se puede saltar.
-- `assets/firma-datos.js` y `assets/img/firma.svg`: la firma (letras basadas en la tipografía Mr De Haviland, SIL OFL).
+- `assets/firma.js`: la firma real de Tulio, calcada de uno de sus cuadros, trazo por trazo. `assets/img/firma.webp` es la misma firma terminada.
 - `assets/obras/`: fotos de las pinturas.
 - `assets/img/`: foto de Tulio y favicon.
 - `assets/fonts/`: tipografías autoalojadas (Outfit e Instrument Serif).
