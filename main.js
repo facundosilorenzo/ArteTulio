@@ -84,6 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const raiz = document.documentElement;
   const N = obras.length;
   const ULTIMA = N + 2;
+  const cabecera = document.querySelector(".cabecera");
   const portada = document.querySelector(".portada");
   const hueco = document.querySelector(".portada__hueco");
   const sobre = document.querySelector(".sobre");
@@ -198,6 +199,7 @@ document.addEventListener("DOMContentLoaded", () => {
       c.inert = !activo;
       c.classList.toggle("actual", activo);
     });
+    cabecera.classList.toggle("solida", escena === N + 1); // el texto pasa por detrás del menú
     const seccion = escena === 0 ? -1 : escena <= N ? 0 : escena - N;
     enlaces.forEach((a, i) => (i === seccion ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
   };

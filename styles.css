@@ -380,6 +380,8 @@ h2 {
   background: linear-gradient(rgb(11 10 11 / .85), transparent);
 }
 
+.recorrido .cabecera.solida { background: linear-gradient(var(--pared) 78%, transparent); }
+
 /* Luz de sala: blanco en el centro, negro en los bordes */
 .recorrido .luz {
   --cy: 50%;
