@@ -14,7 +14,17 @@
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    (() => {
+      const h = document.documentElement;
+      h.classList.add("js");
+      let vista = false;
+      try { vista = sessionStorage.getItem("firma") === "1"; } catch {}
+      if (!vista && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) h.classList.add("cargando");
+    })();
+  </script>
+  <script src="assets/firma.js" defer></script>
+  <script src="carga.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
@@ -32,111 +42,114 @@
     </nav>
   </header>
 
+  <div class="luz" aria-hidden="true"></div>
+
   <main>
     <section class="portada" id="inicio" aria-labelledby="portada-titulo">
       <div class="portada__texto">
-        <h1 id="portada-titulo" class="portada__nombre">tulio<br>di lorenzo</h1>
+        <h1 id="portada-titulo" class="portada__nombre"><img src="assets/img/firma.webp" width="1500" height="945" alt="Tulio Di Lorenzo"></h1>
         <p class="portada__lema">Expresionismo figurativo. Materia, gran formato y honestidad.</p>
         <p class="portada__datos">Buenos Aires, 1973 · Taller en Málaga, España</p>
         <a class="portada__ir" href="#obra">ver la obra
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
         </a>
       </div>
-      <figure class="portada__cuadro" data-obra>
-        <button class="obra__abrir" type="button" aria-label="Ver “Soñador” en grande">
-          <span class="obra__marco"><img src="assets/obras/sonador.jpg" width="418" height="557" alt="“Soñador”, óleo sobre lienzo, 100 × 81 cm" fetchpriority="high"></span>
-        </button>
-        <figcaption><span class="obra__titulo">Soñador</span><span class="obra__datos">Óleo sobre lienzo · 100 × 81 cm</span></figcaption>
-      </figure>
+      <div class="portada__hueco" aria-hidden="true"></div>
     </section>
 
     <section class="obra-seccion" id="obra" aria-labelledby="obra-titulo">
       <div class="seccion-cabeza">
         <h2 id="obra-titulo">obra</h2>
-        <p>toca una pintura para verla en grande</p>
+        <p>elige una pintura para verla en grande</p>
       </div>
       <ul class="galeria" role="list">
         <li class="obra" data-obra>
+          <button class="obra__abrir" type="button" aria-label="Ver “Soñador” en grande">
+            <span class="obra__marco"><img src="assets/obras/sonador.jpg" width="418" height="557" alt="“Soñador”, óleo sobre lienzo, 100 × 81 cm" fetchpriority="high" decoding="async"></span>
+          </button>
+          <p class="obra__pie"><span class="obra__titulo">Soñador</span><span class="obra__datos">Óleo sobre lienzo · 100 × 81 cm</span></p>
+        </li>
+        <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “El viaje” en grande">
-            <span class="obra__marco"><img src="assets/obras/el-viaje.jpg" width="453" height="604" alt="“El viaje”, óleo sobre lienzo, 81 × 65 cm" loading="eager" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/el-viaje.jpg" width="453" height="604" alt="“El viaje”, óleo sobre lienzo, 81 × 65 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">El viaje</span><span class="obra__datos">Óleo sobre lienzo · 81 × 65 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “Bellina” en grande">
-            <span class="obra__marco"><img src="assets/obras/bellina.jpg" width="409" height="811" alt="“Bellina”, óleo sobre papel, 40 × 35 cm" loading="eager" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/bellina.jpg" width="409" height="811" alt="“Bellina”, óleo sobre papel, 40 × 35 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">Bellina</span><span class="obra__datos">Óleo sobre papel · 40 × 35 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “Sublime” en grande">
-            <span class="obra__marco"><img src="assets/obras/sublime.jpg" width="512" height="436" alt="“Sublime”, mixta: acrílico y óleo, 41 × 33 cm" loading="lazy" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/sublime.jpg" width="512" height="436" alt="“Sublime”, mixta: acrílico y óleo, 41 × 33 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">Sublime</span><span class="obra__datos">Mixta: acrílico y óleo · 41 × 33 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “Pop 80’” en grande">
-            <span class="obra__marco"><img src="assets/obras/pop-80.jpg" width="481" height="640" alt="“Pop 80’”, mixta: gesso, acrílico y óleo, 115 × 90 cm" loading="lazy" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/pop-80.jpg" width="481" height="640" alt="“Pop 80’”, mixta: gesso, acrílico y óleo, 115 × 90 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">Pop 80’</span><span class="obra__datos">Mixta: gesso, acrílico y óleo · 115 × 90 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “Obsesión” en grande">
-            <span class="obra__marco"><img src="assets/obras/obsesion.jpg" width="436" height="582" alt="“Obsesión”, mixta: acrílico y óleo, 115 × 90 cm" loading="lazy" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/obsesion.jpg" width="436" height="582" alt="“Obsesión”, mixta: acrílico y óleo, 115 × 90 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">Obsesión</span><span class="obra__datos">Mixta: acrílico y óleo · 115 × 90 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “Dolor” en grande">
-            <span class="obra__marco"><img src="assets/obras/dolor.jpg" width="432" height="576" alt="“Dolor”, mixta: acrílico y óleo, 120 × 120 cm" loading="lazy" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/dolor.jpg" width="432" height="576" alt="“Dolor”, mixta: acrílico y óleo, 120 × 120 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">Dolor</span><span class="obra__datos">Mixta: acrílico y óleo · 120 × 120 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “Équinoxe 5” en grande">
-            <span class="obra__marco"><img src="assets/obras/equinoxe-5.jpg" width="478" height="345" alt="“Équinoxe 5”, mixta: acrílico y óleo, 81 × 65 cm" loading="lazy" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/equinoxe-5.jpg" width="478" height="345" alt="“Équinoxe 5”, mixta: acrílico y óleo, 81 × 65 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">Équinoxe 5</span><span class="obra__datos">Mixta: acrílico y óleo · 81 × 65 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “Todo un palo” en grande">
-            <span class="obra__marco"><img src="assets/obras/todo-un-palo.jpg" width="521" height="391" alt="“Todo un palo”, mixta: acrílico y óleo, 100 × 81 cm" loading="lazy" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/todo-un-palo.jpg" width="521" height="391" alt="“Todo un palo”, mixta: acrílico y óleo, 100 × 81 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">Todo un palo</span><span class="obra__datos">Mixta: acrílico y óleo · 100 × 81 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “Deseando” en grande">
-            <span class="obra__marco"><img src="assets/obras/deseando.jpg" width="582" height="373" alt="“Deseando”, mixta: óleo y aerógrafo, 81 × 54 cm" loading="lazy" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/deseando.jpg" width="582" height="373" alt="“Deseando”, mixta: óleo y aerógrafo, 81 × 54 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">Deseando</span><span class="obra__datos">Mixta: óleo y aerógrafo · 81 × 54 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “The Vincent Land” en grande">
-            <span class="obra__marco"><img src="assets/obras/the-vincent-land.jpg" width="556" height="472" alt="“The Vincent Land”, mixta: acrílico, óleo y gesso granulado, 100 × 81 cm" loading="lazy" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/the-vincent-land.jpg" width="556" height="472" alt="“The Vincent Land”, mixta: acrílico, óleo y gesso granulado, 100 × 81 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">The Vincent Land</span><span class="obra__datos">Mixta: acrílico, óleo y gesso granulado · 100 × 81 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “The butcher” en grande">
-            <span class="obra__marco"><img src="assets/obras/the-butcher.jpg" width="524" height="698" alt="“The butcher”, óleo sobre lienzo, 43 × 43 cm" loading="lazy" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/the-butcher.jpg" width="524" height="698" alt="“The butcher”, óleo sobre lienzo, 43 × 43 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">The butcher</span><span class="obra__datos">Óleo sobre lienzo · 43 × 43 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “Apasionado dolor” en grande">
-            <span class="obra__marco"><img src="assets/obras/apasionado-dolor.jpg" width="553" height="559" alt="“Apasionado dolor”, mixta: acrílico, óleo y collage, 120 × 120 cm" loading="lazy" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/apasionado-dolor.jpg" width="553" height="559" alt="“Apasionado dolor”, mixta: acrílico, óleo y collage, 120 × 120 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">Apasionado dolor</span><span class="obra__datos">Mixta: acrílico, óleo y collage · 120 × 120 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “2024” en grande">
-            <span class="obra__marco"><img src="assets/obras/2024.jpg" width="503" height="662" alt="“2024”, mixta: acrílico, óleo y spray, 92 × 73 cm" loading="lazy" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/2024.jpg" width="503" height="662" alt="“2024”, mixta: acrílico, óleo y spray, 92 × 73 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">2024</span><span class="obra__datos">Mixta: acrílico, óleo y spray · 92 × 73 cm</span></p>
         </li>
         <li class="obra" data-obra>
           <button class="obra__abrir" type="button" aria-label="Ver “Sobre el fuego” en grande">
-            <span class="obra__marco"><img src="assets/obras/sobre-el-fuego.jpg" width="504" height="594" alt="“Sobre el fuego”, óleo sobre lienzo, 92 × 73 cm" loading="lazy" decoding="async"></span>
+            <span class="obra__marco"><img src="assets/obras/sobre-el-fuego.jpg" width="504" height="594" alt="“Sobre el fuego”, óleo sobre lienzo, 92 × 73 cm" decoding="async"></span>
           </button>
           <p class="obra__pie"><span class="obra__titulo">Sobre el fuego</span><span class="obra__datos">Óleo sobre lienzo · 92 × 73 cm</span></p>
         </li>
@@ -176,19 +189,29 @@
       </div>
     </section>
 
+    <div class="final">
     <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
       <h2 id="contacto-titulo">contacto</h2>
       <p>Para consultas sobre obra, encargos o exposiciones, escríbeme por Instagram.</p>
       <a class="contacto__enlace" href="https://www.instagram.com/artetulio/" target="_blank" rel="noopener">@artetulio</a>
     </section>
-  </main>
-
   <footer class="pie">
     <p>Tulio Fausto Di Lorenzo · Italo-argentino · Málaga</p>
     <a class="icono" href="https://www.instagram.com/artetulio/" target="_blank" rel="noopener" aria-label="Instagram de Tulio (@artetulio)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" class="relleno"/></svg>
     </a>
   </footer>
+    </div>
+  </main>
+
+  <div class="rotulo" hidden>
+    <p class="rotulo__texto" aria-live="polite"><span class="obra__titulo rotulo__titulo"></span><span class="obra__datos rotulo__datos"></span></p>
+    <div class="rotulo__lado">
+      <button class="rotulo__btn rotulo__ant" type="button" aria-label="Pintura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+      <button class="rotulo__btn rotulo__sig" type="button" aria-label="Pintura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+      <p class="rotulo__cuenta"><span class="rotulo__num"></span><span class="rotulo__total"></span></p>
+    </div>
+  </div>
 
   <dialog class="visor" aria-label="Visor de obra">
     <div class="visor__escenario">
